@@ -1,0 +1,29 @@
+### 1. Login as User A
+# @name loginA
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{ "username": "userA", "password": "123" }
+
+@tokenA = {{loginA.response.body.token}}
+
+### 2. User A Subscribes to 'TASK_COMPLETED'
+POST http://localhost:3000/api/subscriptions
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{ "event_type": "TASK_COMPLETED" }
+
+### 3. Publish the Event (Triggers the Notification)
+POST http://localhost:3000/api/events
+Authorization: Bearer {{tokenA}}
+Content-Type: application/json
+
+{ 
+    "type": "TASK_COMPLETED", 
+    "payload": { "taskId": 101, "status": "Done" } 
+}
+
+### 4. Check User A's Inbox (Should see the notification)
+GET http://localhost:3000/api/notifications
+Authorization: Bearer {{tokenA}}

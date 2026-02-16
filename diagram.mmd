@@ -1,0 +1,7 @@
+graph TD
+    A[POST /api/events] -->|1. Store Event| B[(Events Table)]
+    B -->|2. Find Subscribers| C[Subscription Service]
+    C -->|3. For Each Sub| D[Generate Notification]
+    D -->|4. Store Notify| E[(Notifications Table)]
+    E -->|5. Push to User| F[GET /api/notifications]
+    D -->|If Failed| G[Retry Queue]
